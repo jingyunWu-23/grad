@@ -1,0 +1,12 @@
+{
+  "scope": "haltpoll lifetime dependency development set; selected from concrete missing-definition blockers; not independent evaluation",
+  "sources": [
+    "drivers/cpuidle/cpuidle-haltpoll.c",
+    "drivers/cpuidle/cpuidle.c",
+    "drivers/cpuidle/driver.c",
+    "drivers/cpuidle/poll_state.c",
+    "arch/x86/kernel/kvm.c",
+    "kernel/cpu.c",
+    "kernel/printk/printk.c"
+  ]
+}

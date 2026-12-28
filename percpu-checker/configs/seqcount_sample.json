@@ -1,0 +1,10 @@
+{
+  "scope": "Linux 7.2.6 x86-64 SMP non-RT; reviewed single-writer seqcount sample; not all-caller proof",
+  "source_hashes": {
+    "arch/x86/kernel/cpu/aperfmperf.c": "ee8e954e63528bb25421fc6b571e0c668de79004f89b32a7497e835afba89125",
+    "include/linux/seqlock.h": "c7892b55297870f7edd7d7856599f97ff5be6214fbb5fbfa5f67a9f2d473749d"
+  },
+  "reader": "arch_freq_get_on_cpu",
+  "writer": "arch_scale_freq_tick",
+  "resource": "cpu_samples"
+}

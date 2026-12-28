@@ -1,0 +1,17 @@
+/linux-*/
+/build-*/
+*.tar.xz
+*.bc
+*.o
+*.ko
+__pycache__/
+*.pyc
+.idea/
+.venv/
+.env
+.env.*
+!.env.example
+/percpu-checker/build/
+/percpu-checker/results/
+/percpu-checker/data/ir/
+/percpu-checker/configs/llm.local.json

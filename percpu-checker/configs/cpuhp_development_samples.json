@@ -1,0 +1,13 @@
+{
+  "scope": "development coverage only; selected by free_percpu and cpuhp_setup_state lexical intersection; not an independent evaluation set",
+  "sources": [
+    "drivers/cpuidle/cpuidle-haltpoll.c",
+    "drivers/iommu/iova.c",
+    "kernel/padata.c",
+    "kernel/time/timer_migration.c",
+    "kernel/trace/trace.c",
+    "mm/page_alloc.c",
+    "mm/slub.c",
+    "net/core/dev.c"
+  ]
+}

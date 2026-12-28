@@ -1,0 +1,89 @@
+{
+  "scope": "REVIEWED_LINUX_7_2_6_SKB_API_LOGICAL_OWNERSHIP_CONTRACTS",
+  "functions": {
+    "skb_get": {
+      "source": "include/linux/skbuff.h",
+      "body_sha256": "5c4b515987306c63fb4fc7026843c4bec705bdc2f8533a24eb99e4273775f410"
+    },
+    "skb_unref": {
+      "source": "include/linux/skbuff.h",
+      "body_sha256": "484cf6998aeb7b1ff767ad9f06a73f55d099923c22ed75b2405ac8cc97b95bb3"
+    },
+    "__skb_insert": {
+      "source": "include/linux/skbuff.h",
+      "body_sha256": "00ab319cfb7a225fe5be1fad2255c3232830b7206776247891d6cc8ba84164c0"
+    },
+    "__skb_queue_before": {
+      "source": "include/linux/skbuff.h",
+      "body_sha256": "f93ad89b3dfd7c648a6ebffbefaa8b2ed8fab7e8ce6465840dc928c1dcf75e7f"
+    },
+    "__skb_queue_tail": {
+      "source": "include/linux/skbuff.h",
+      "body_sha256": "c13d39969d740c54a5b4104446e875463e4f9c95509b505d2be7d2403cca6554"
+    },
+    "__skb_unlink": {
+      "source": "include/linux/skbuff.h",
+      "body_sha256": "cbc333296fdbc513c8896b0ef835ed7dfde532f8ccfd5d01c511d0eb6d9b26d1"
+    },
+    "skb_peek": {
+      "source": "include/linux/skbuff.h",
+      "body_sha256": "b476f064d28a0b9601a53aa89201c81b2b9ce3a4f61a19ef40add29586303276"
+    },
+    "__skb_dequeue": {
+      "source": "include/linux/skbuff.h",
+      "body_sha256": "f0c2699785967e6fd7928eb16c743cd009723b3e99c07fd919a5347c4f0b6b0f"
+    },
+    "skb_orphan": {
+      "source": "include/linux/skbuff.h",
+      "body_sha256": "c0257e6742787c3baf7065501955b8ea46cb5886029c41b73d6e4c72478b60c0"
+    },
+    "skb_queue_tail": {
+      "source": "net/core/skbuff.c",
+      "body_sha256": "ea1cfe1a500e96ca9ee334b0fbb03cb929827bb8e97a107075a366194b92f83e"
+    },
+    "skb_dequeue": {
+      "source": "net/core/skbuff.c",
+      "body_sha256": "2355e75572b3969724cfe523263dfdddaca3d4da949c56f3ac3c4d5f80596720"
+    },
+    "consume_skb": {
+      "source": "net/core/skbuff.c",
+      "body_sha256": "bb57acf38840defd9401e0e0c3cd6d55ff322caf251f01aeaaab1da619a264b1"
+    },
+    "__kfree_skb": {
+      "source": "net/core/skbuff.c",
+      "body_sha256": "4ff471c53c31bcadf9247665880ae7a9a601b2ab5c20f09f90cd9db30a83693a"
+    },
+    "skb_release_all": {
+      "source": "net/core/skbuff.c",
+      "body_sha256": "7454511ea691884720ed6b75001ecbe70f73ac77d2d1839a4e1a2e15890e20ae"
+    },
+    "skb_release_head_state": {
+      "source": "net/core/skbuff.c",
+      "body_sha256": "b4f99003978065484691e22d7da23da1e1eb0830f7483077a4355bed021709d3"
+    },
+    "__skb_queue_purge_reason": {
+      "source": "include/linux/skbuff.h",
+      "body_sha256": "044b1cc63a0e013e99f024e68ab8722c517e8c01b19e878e930399f95492c7b4"
+    },
+    "__skb_queue_purge": {
+      "source": "include/linux/skbuff.h",
+      "body_sha256": "95ec45465c9e4d9008db1b382e51f73aaa235e55c2ed98f9647e3c6f7f3365b1"
+    },
+    "kfree_skb_reason": {
+      "source": "include/linux/skbuff.h",
+      "body_sha256": "a2139ef1c9fd403c48ca146cc2ebe06b9c40ff51aabf05cacd4f788786f825bc"
+    },
+    "__sk_skb_reason_drop": {
+      "source": "net/core/skbuff.c",
+      "body_sha256": "e25fbd293a42b599bdc4d6a2975cc65079a34a0623d717da20e34a8aa5c7dd11"
+    },
+    "sk_skb_reason_drop": {
+      "source": "net/core/skbuff.c",
+      "body_sha256": "690cc6f3e3dd899b9d746fa3a43a57247ef94eae0f9af5d5e3f482e51d91f0ea"
+    },
+    "inet_sock_destruct": {
+      "source": "net/ipv4/af_inet.c",
+      "body_sha256": "cc7aec24b552fd45fd956b1e2dbeb753739f6680f39b19677b3fe073be2c0421"
+    }
+  }
+}

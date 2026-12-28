@@ -1,0 +1,57 @@
+{
+  "scope": "REVIEWED_FIELDS_CLONE_AND_LOGICAL_LIFETIME_CONTRACTS",
+  "functions": {
+    "__copy_skb_header": {
+      "source": "net/core/skbuff.c",
+      "body_sha256": "e38f4c06cab3e1a537f55eeb12d8be9318564e26ce91964127130e0e2d2a4bf4"
+    },
+    "__skb_clone": {
+      "source": "net/core/skbuff.c",
+      "body_sha256": "f048a802d63e3d073f1f0549311f4994ae1144829d4ff6f21d1ecfb12f89c0b3"
+    },
+    "skb_set_owner_w": {
+      "source": "net/core/sock.c",
+      "body_sha256": "600e67e0654a94dc3d11b6e5887c6c83c3a9bd75ad54e86d39d849412668ffeb"
+    },
+    "sock_init_data_uid": {
+      "source": "net/core/sock.c",
+      "body_sha256": "9c4e23be6e9abeb904c1e2d41d6c2d1c6a62f0a307b754d716bb692f020e83ab"
+    },
+    "skb_set_owner_r": {
+      "source": "include/net/sock.h",
+      "body_sha256": "57fad09a4557e8d17a424fa54315295bf4fb182b62ab0107ec62a4f178a35f7b"
+    },
+    "skb_set_owner_sk_safe": {
+      "source": "include/net/sock.h",
+      "body_sha256": "a1c15cba985cafa4fe6e1b99e0235a294cfd3d9ac82690e63fadb88d35fd811c"
+    },
+    "sock_alloc_file": {
+      "source": "net/socket.c",
+      "body_sha256": "9e189d75c8a201c385c38705d5147d8e5f0d9dedfaa2c103f9ce3687553d2198"
+    },
+    "sock_from_file": {
+      "source": "net/socket.c",
+      "body_sha256": "f252b69e1421a315c069c03532838dd6a98349df9ba7247ede14a0cbf3684cf9"
+    },
+    "sock_wfree": {
+      "source": "net/core/sock.c",
+      "body_sha256": "1013cdf32702c15ef7aa126f80d1e48ebcd7f8c654c5037ba540f5adb000a45b"
+    },
+    "sock_rfree": {
+      "source": "net/core/sock.c",
+      "body_sha256": "24a986f5f65c09aa09fc9f223752f3fba5978c37057a235c56f337394a606114"
+    },
+    "sock_efree": {
+      "source": "net/core/sock.c",
+      "body_sha256": "eb5ba123e861753ee69d5ae7ecd93e039a1cd2a0e385a2f3a0df4f1788dd8de4"
+    },
+    "sk_free": {
+      "source": "net/core/sock.c",
+      "body_sha256": "927bdcf49c29a48980f0e1e161e4b8de2eae4459fd1158ee224bc3c079ffbab6"
+    },
+    "sock_put": {
+      "source": "include/net/sock.h",
+      "body_sha256": "f641ebd718e9f2f305d6572353edaffcfdeb9f305f5ef5b1237a9226308572f4"
+    }
+  }
+}

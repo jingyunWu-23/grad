@@ -1,0 +1,12 @@
+{
+  "api": "chat_completions",
+  "base_url": "https://api.deepseek.com",
+  "model": "YOUR_MODEL_NAME",
+  "api_key_env": "LLM_API_KEY",
+  "timeout_seconds": 60,
+  "max_retries": 2,
+  "max_requests": 20,
+  "max_output_tokens": 4096,
+  "response_format": "json_object",
+  "token_limit_parameter": "max_tokens"
+}

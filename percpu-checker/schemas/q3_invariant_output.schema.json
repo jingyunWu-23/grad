@@ -1,0 +1,242 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.2.0"
+    },
+    "analysis_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resource_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_type": {
+      "const": "percpu_interrupt_invariant_analysis"
+    },
+    "function_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "invariant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "related_field_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "observation_event_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "predicate_ast": {
+            "$ref": "#/$defs/ast"
+          },
+          "supporting_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "access_event_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "function_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "field_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_location_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "operation": {
+                  "enum": [
+                    "READ",
+                    "WRITE",
+                    "RMW",
+                    "CMPXCHG"
+                  ]
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "access_event_id",
+                "function_id",
+                "field_id",
+                "source_location_id",
+                "operation",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "semantic_status": {
+            "enum": [
+              "SUPPORTED",
+              "UNCERTAIN",
+              "UNSUPPORTED"
+            ]
+          },
+          "uncertainties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "invariant_id",
+          "related_field_ids",
+          "observation_event_ids",
+          "predicate_ast",
+          "supporting_evidence",
+          "semantic_status",
+          "uncertainties"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "overall_status": {
+      "enum": [
+        "CANDIDATES_FOUND",
+        "NO_CANDIDATE",
+        "UNKNOWN"
+      ]
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "analysis_run_id",
+    "resource_id",
+    "task_type",
+    "function_ids",
+    "invariants",
+    "overall_status",
+    "uncertainties"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ast": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "field_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "field_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "const_int": {
+              "type": "integer"
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            }
+          },
+          "required": [
+            "const_int",
+            "width"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "const_bool": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "const_bool"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "enum": [
+                "EQ",
+                "NE",
+                "AND",
+                "OR",
+                "NOT",
+                "IMPLIES",
+                "ULE",
+                "ADD",
+                "SUB",
+                "BAND"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ast"
+              }
+            }
+          },
+          "required": [
+            "op",
+            "args"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "read_event_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "read_event_id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

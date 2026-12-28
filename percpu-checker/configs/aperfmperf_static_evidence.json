@@ -1,0 +1,187 @@
+{
+  "config_sha256": "a12f29413529dc8e834c9eea2ee7658a062786d974e6ab2e5ba9169d72446094",
+  "phase_sources": {
+    "arch/x86/kernel/cpu/aperfmperf.c": {
+      "sha256": "ee8e954e63528bb25421fc6b571e0c668de79004f89b32a7497e835afba89125",
+      "lines": [
+        [
+          354,
+          392
+        ],
+        [
+          415,
+          450
+        ]
+      ]
+    },
+    "drivers/cpufreq/intel_pstate.c": {
+      "sha256": "dfe36ee6e3c7c03981d91eff27acbfe7118939a9d7aebe16d7a2301030ac3e61",
+      "lines": [
+        [
+          1145,
+          1185
+        ],
+        [
+          1535,
+          1547
+        ],
+        [
+          3435,
+          3512
+        ],
+        [
+          3897,
+          3901
+        ]
+      ]
+    },
+    "include/linux/cpumask.h": {
+      "sha256": "9bd2f11f2d1b80fc9d6433db2f4344e20122103ce21597e7b7e5addd65c9c60c",
+      "lines": [
+        [
+          86,
+          105
+        ],
+        [
+          1140,
+          1142
+        ]
+      ]
+    },
+    "include/linux/percpu-defs.h": {
+      "sha256": "409b36b90d949956583fc786b55367eca4ae0d4078fe2f79418732fa133f3195",
+      "lines": [
+        [
+          232,
+          257
+        ]
+      ]
+    },
+    "arch/x86/include/asm/percpu.h": {
+      "sha256": "17a57f05a43017d4e54de47f30cc4a391a88aca4339739c92e33cfc72577aec4",
+      "lines": [
+        [
+          54,
+          74
+        ]
+      ]
+    },
+    "kernel/jump_label.c": {
+      "sha256": "44bd88bff6177f75a8e9a733bdd72831dcb002a8e159b3c511e6d92193a876b2",
+      "lines": [
+        [
+          197,
+          225
+        ],
+        [
+          503,
+          522
+        ]
+      ]
+    },
+    "arch/x86/kernel/jump_label.c": {
+      "sha256": "c71ac152a4ed95deb4dd86ebd04b6ad8b9998579c557d4a999178753ad8cde98",
+      "lines": [
+        [
+          87,
+          106
+        ],
+        [
+          123,
+          148
+        ]
+      ]
+    },
+    "arch/x86/kernel/alternative.c": {
+      "sha256": "c7d9968028762831f12ad62ca4118730f35556805bfef7640f3fcbf465c7da67",
+      "lines": [
+        [
+          2766,
+          2774
+        ],
+        [
+          2971,
+          2984
+        ],
+        [
+          3050,
+          3066
+        ]
+      ]
+    }
+  },
+  "writer_sources": {
+    "arch/x86/kernel/cpu/aperfmperf.c": {
+      "sha256": "ee8e954e63528bb25421fc6b571e0c668de79004f89b32a7497e835afba89125",
+      "lines": [
+        [
+          475,
+          494
+        ]
+      ]
+    },
+    "arch/x86/include/asm/cpufeature.h": {
+      "sha256": "c663714357b36676f4961ec25dceef5cfbe3d2f77c14a885cd6dc7fa4f84a224",
+      "lines": [
+        [
+          92,
+          122
+        ]
+      ]
+    },
+    "arch/x86/include/asm/msr.h": {
+      "sha256": "983cfb6d1b66edf6e7f30237b66a0c9a1837d5b769f55389cabc5bdfe8f7cc84",
+      "lines": [
+        [
+          64,
+          76
+        ],
+        [
+          104,
+          113
+        ],
+        [
+          194,
+          195
+        ]
+      ]
+    },
+    "arch/x86/include/asm/jump_label.h": {
+      "sha256": "b2eb72f2567afb3f683935efadab01d297b9134abbbba4c33f062c93c60da791",
+      "lines": [
+        [
+          29,
+          51
+        ]
+      ]
+    },
+    "arch/x86/lib/msr.c": {
+      "sha256": "22c589cab5785bde83af39f8ea692b995240fef1550290d57601faabeeb14563",
+      "lines": [
+        [
+          130,
+          137
+        ]
+      ]
+    },
+    "kernel/sched/core.c": {
+      "sha256": "8980360ea7e9a628f5f1f8ae1f678f5f515e473c4c28a2bdf27957fb377aff5c",
+      "lines": [
+        [
+          5768,
+          5784
+        ]
+      ]
+    },
+    "kernel/time/timer.c": {
+      "sha256": "6695f63fe4a4f58e1d7297ee106b68434aa842598dc055aae1a5572f98ce3fe8",
+      "lines": [
+        [
+          2460,
+          2484
+        ]
+      ]
+    }
+  },
+  "aperfmperf_ir_sha256": "cf7e1c42e1961cad68e68eabf3c9aa4076db170228df450e05af72396fea1c2a"
+}

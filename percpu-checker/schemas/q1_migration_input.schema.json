@@ -1,0 +1,865 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.2.0"
+    },
+    "analysis_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resource_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_type": {
+      "const": "percpu_migration_context_analysis"
+    },
+    "allowed_entities": {
+      "type": "object",
+      "properties": {
+        "resource_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "function_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "field_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "acquire_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "access_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source_location_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "call_path_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "resource_ids",
+        "function_ids",
+        "field_ids",
+        "acquire_ids",
+        "access_event_ids",
+        "source_location_ids",
+        "call_path_ids"
+      ],
+      "additionalProperties": false
+    },
+    "entity_catalog": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "RESOURCE",
+              "FUNCTION",
+              "FIELD",
+              "ACQUIRE",
+              "ACCESS_EVENT",
+              "SOURCE_LOCATION",
+              "CALL_PATH"
+            ]
+          },
+          "analysis_run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resource_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "function_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "field_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_location_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "acquire_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "call_path_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operation": {
+            "enum": [
+              "READ",
+              "WRITE",
+              "RMW",
+              "CMPXCHG"
+            ]
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          },
+          "source_code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "constant_value": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "execution_context": {
+            "enum": [
+              "TASK",
+              "HARDIRQ",
+              "UNKNOWN"
+            ]
+          },
+          "cpu_selector": {
+            "enum": [
+              "UNKNOWN",
+              "EXPLICIT",
+              "CURRENT_AT_ACCESS",
+              "CURRENT_AT_ACQUIRE"
+            ]
+          },
+          "cpu_constant_unsigned": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "access_execution_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_alternatives": {
+            "type": "boolean"
+          },
+          "value_expression": {
+            "$ref": "#/$defs/scalarExpression"
+          },
+          "branch_paths": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "module_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "path_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "path_conditions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "expression": {
+                        "$ref": "#/$defs/scalarExpression"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "expression",
+                      "required"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "module_id",
+                "path_id",
+                "path_conditions"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "access_site_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_paths": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/scalarExpression"
+            }
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "object_kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "identity_scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entry_evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "acquire_function": {
+            "type": "string",
+            "minLength": 1
+          },
+          "irq_state": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cpu_pinning": {
+            "type": "string",
+            "minLength": 1
+          },
+          "acquire_block_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "acquire_instruction_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "preempt_min_depth": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "migration_min_depth": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "call_sites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cpu_selection_read": {
+            "$ref": "#/$defs/migrationCoordinate"
+          },
+          "migration_interval": {
+            "enum": [
+              "PROVEN_PROTECTED",
+              "UNKNOWN"
+            ]
+          },
+          "migration_interval_scope": {
+            "enum": [
+              "SAME_FUNCTION_CFG",
+              "DIRECT_RETURN_CHAIN_CFG",
+              "DIRECT_PARAMETER_CALL_CFG",
+              "CROSS_FUNCTION_NOT_SUPPORTED"
+            ]
+          },
+          "migration_scheduling_sites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/migrationCoordinate"
+            },
+            "maxItems": 4096
+          },
+          "migration_joint_path": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/migrationCoordinate"
+            },
+            "maxItems": 4096
+          },
+          "migration_joint_path_status": {
+            "enum": [
+              "UNKNOWN",
+              "CROSS_FRAME_JOINT_PATH_UNKNOWN",
+              "BOUNDED_CFG_WITNESS_REQUIRES_SEMANTICS_AND_TASK_CONTEXT",
+              "BOUNDED_CROSS_FRAME_CFG_WITNESS_REQUIRES_CALL_AND_BRANCH_SEMANTICS",
+              "NO_WITNESS_WITHIN_SUPPORTED_ACYCLIC_SEARCH",
+              "WITNESS_BUDGET_EXHAUSTED"
+            ]
+          },
+          "migration_joint_segments": {
+            "type": "array",
+            "maxItems": 4096,
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/migrationCoordinate"
+                  },
+                  "maxItems": 4096
+                },
+                "contains_scheduling_site": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "path",
+                "contains_scheduling_site"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "actual_cpu_change": {
+            "enum": [
+              "UNKNOWN"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "analysis_run_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "static_facts": {
+      "type": "object",
+      "properties": {
+        "migration_interval": {
+          "enum": [
+            "PROVEN_PROTECTED",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "nesting": {
+          "enum": [
+            "POSSIBLE_IF_SAME_CPU",
+            "BLOCKED_BY_LOCAL_IRQ",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "listed_path_cpu_continuity": {
+          "enum": [
+            "UNKNOWN",
+            "NON_SCHEDULABLE_HARDIRQ_PATHS_ONLY"
+          ]
+        }
+      },
+      "required": [
+        "migration_interval",
+        "nesting"
+      ],
+      "additionalProperties": false
+    },
+    "prompt_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "acquire_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "use_event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_contexts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "source_code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "start_line",
+          "end_line",
+          "sha256",
+          "source_code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "protocol_evidence": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "string"
+        },
+        "status": {
+          "const": "CONDITIONAL_PROTOCOL_PROOF"
+        },
+        "source_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "proof_result": {
+          "const": "UNSAT"
+        },
+        "schedules": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "remaining_unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "scope",
+        "status",
+        "source_hashes",
+        "proof_result",
+        "schedules",
+        "assumptions",
+        "remaining_unknowns"
+      ],
+      "additionalProperties": false
+    },
+    "analysis_evidence": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "FRG_EVIDENCE_V1"
+        },
+        "analysis_run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_index_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "target_config_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "resource_graph_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mapping_status": {
+          "enum": [
+            "REFERENCED_WITHIN_SLICE_BUDGET",
+            "PARTIAL_SLICE_COVERAGE"
+          ]
+        },
+        "instance_status": {
+          "const": "NOT_PROVEN"
+        },
+        "summary_versions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "slice_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "region_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "observation_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "analysis_run_id",
+        "input_index_sha256",
+        "target_config_sha256",
+        "resource_graph_version",
+        "mapping_status",
+        "instance_status",
+        "summary_versions",
+        "slice_ids",
+        "region_ids",
+        "observation_event_ids"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "analysis_run_id",
+    "resource_id",
+    "task_type",
+    "allowed_entities",
+    "entity_catalog",
+    "static_facts",
+    "prompt_version",
+    "acquire_id",
+    "use_event_ids"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ast": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "field_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "field_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "const_int": {
+              "type": "integer"
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            }
+          },
+          "required": [
+            "const_int",
+            "width"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "const_bool": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "const_bool"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "enum": [
+                "EQ",
+                "NE",
+                "AND",
+                "OR",
+                "NOT",
+                "IMPLIES",
+                "ULE",
+                "ADD",
+                "SUB",
+                "BAND"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ast"
+              }
+            }
+          },
+          "required": [
+            "op",
+            "args"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "read_event_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "read_event_id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scalarExpression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "constant_unsigned": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            }
+          },
+          "required": [
+            "width",
+            "constant_unsigned"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "parameter_index": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "width",
+            "parameter_index"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "op": {
+              "enum": [
+                "ADD",
+                "SUB",
+                "EQ",
+                "NE",
+                "ULT",
+                "ULE",
+                "SLT",
+                "SLE",
+                "UGT",
+                "UGE",
+                "SGT",
+                "SGE",
+                "BAND",
+                "BOR",
+                "BXOR"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "$ref": "#/$defs/scalarExpression"
+              }
+            }
+          },
+          "required": [
+            "width",
+            "op",
+            "args"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "op": {
+              "const": "SELECT"
+            },
+            "args": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "$ref": "#/$defs/scalarExpression"
+              }
+            }
+          },
+          "required": [
+            "width",
+            "op",
+            "args"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "read_access_site_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "width",
+            "read_access_site_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "enum": [
+                "TRUNC",
+                "ZEXT",
+                "SEXT"
+              ]
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "args": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "$ref": "#/$defs/scalarExpression"
+              }
+            }
+          },
+          "required": [
+            "op",
+            "args",
+            "width"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "migrationCoordinate": {
+      "type": "object",
+      "properties": {
+        "function": {
+          "type": "string",
+          "minLength": 1
+        },
+        "block_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "instruction_index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "function",
+        "block_index",
+        "instruction_index"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

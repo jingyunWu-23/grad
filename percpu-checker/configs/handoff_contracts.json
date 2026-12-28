@@ -1,0 +1,53 @@
+{
+  "scope": "REVIEWED_HANDOFF_PATHS_NOT_GENERAL_IDR_OR_WORKQUEUE_PROOF",
+  "functions": {
+    "ieee80211_store_ack_skb": {
+      "source": "net/mac80211/tx.c",
+      "body_sha256": "1d28a69b8d8d03fb5fd4e5804e66c803575e37d0f3d668da32b9b992beb2eb68"
+    },
+    "ieee80211_remove_ack_skb": {
+      "source": "net/mac80211/tx.c",
+      "body_sha256": "e8c425de84c095bc28578bf95078a703d9e40eb9a62a084be235b39fded4eca4"
+    },
+    "ieee80211_report_ack_skb": {
+      "source": "net/mac80211/status.c",
+      "body_sha256": "a3a617d06f82ab252169f8e72035e94b5cd627d28523f817e172d5dc6e939774"
+    },
+    "skb_clone_sk": {
+      "source": "net/core/skbuff.c",
+      "body_sha256": "1f29a1e252384930e65d522e9cd56835fbcf67c8b806adf26c5ea61c26d3fcb0"
+    },
+    "e1000_xmit_frame": {
+      "source": "drivers/net/ethernet/intel/e1000e/netdev.c",
+      "body_sha256": "6aac49459d56e3e83fa58c865de364259fbdbbd4890ed3f51c63a4251d4affa6"
+    },
+    "e1000e_tx_hwtstamp_work": {
+      "source": "drivers/net/ethernet/intel/e1000e/netdev.c",
+      "body_sha256": "310a64df0f77f50744ceb713506b4ee8256fbc30ac9dc34009419bc5655d14dd"
+    },
+    "e1000_remove": {
+      "source": "drivers/net/ethernet/intel/e1000e/netdev.c",
+      "body_sha256": "a4f261b7f49741e5a25bebb0ea61a2cdf45852ed55792fc2ab1f0582d96be3ca"
+    },
+    "e1000_sw_init": {
+      "source": "drivers/net/ethernet/intel/e1000e/netdev.c",
+      "body_sha256": "5adce3c6b5bfa34af8698403a04d0f9580da5d9515afc4da72bc258534acd2c7"
+    },
+    "ieee80211_build_hdr": {
+      "source": "net/mac80211/tx.c",
+      "body_sha256": "5d2b94ffcacc95bbf86cd035804ee6f6ad8f9a36f1c4fba2284520bfbd6a3e8b"
+    },
+    "ieee80211_8023_xmit": {
+      "source": "net/mac80211/tx.c",
+      "body_sha256": "94aa04a82cc9abea5e92c4be9e3ad7dc4ac12f6aa8ee981c29c083ce44051ccb"
+    },
+    "ieee80211_report_used_skb": {
+      "source": "net/mac80211/status.c",
+      "body_sha256": "66a9469f7bfdf7203e05ee4a5fe9890b68acff6246dc28343be9b45823a1a518"
+    },
+    "skb_share_check": {
+      "source": "include/linux/skbuff.h",
+      "body_sha256": "1355133e6a0d48fe347c7b6aa87dafdddecff4c580c897da064b37421044bd81"
+    }
+  }
+}
