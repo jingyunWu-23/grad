@@ -22,6 +22,44 @@ sudo apt-get install build-essential clang-23 llvm-23 llvm-23-dev lld-23 \
 
 容器以 root 运行时直接执行 `apt-get`。Python 依赖以 [requirements.txt](percpu-checker/requirements.txt) 为准。
 
+## Docker 部署
+
+镜像提供 Clang/LLVM 23、Z3、Python 和 Kbuild 所需工具。内核源码随仓库一起下载，运行时从宿主机挂载，因此生成的编译数据库、IR、索引和报告会留在宿主机。以下命令面向 Linux 的 Docker 环境，使用 x86-64 镜像。
+
+```sh
+git clone --depth 1 https://github.com/jingyunWu-23/grad.git
+cd grad
+docker build --platform linux/amd64 -t percpu-checker:llvm23 .
+```
+
+在当前终端定义一个运行函数。它把仓库映射到 `/workspace`，用当前用户的 UID/GID 写出文件，默认使用两个编译任务。
+
+```sh
+detector() {
+  docker run --rm --platform linux/amd64 --network none \
+    --user "$(id -u):$(id -g)" -e JOBS="${JOBS:-2}" \
+    --mount "type=bind,source=$PWD,target=/workspace" \
+    percpu-checker:llvm23 "$@"
+}
+```
+
+首次运行时准备内核构建目录和编译数据库，再以 5 个 C 编译单元验证流程。
+
+```sh
+detector prepare
+detector scan /workspace/results/smoke-scan 5
+detector analyze /workspace/results/smoke-scan /workspace/results/smoke-analysis
+```
+
+全量扫描省略数量限制。每次使用新的输出目录。
+
+```sh
+detector scan /workspace/results/full-scan
+detector analyze /workspace/results/full-scan /workspace/results/full-analysis
+```
+
+扫描记录在 `results/full-scan/manifest.jsonl`，分析报告在 `results/full-analysis/report.md`。可以在内存充足时调高 `JOBS`。镜像构建需要联网安装依赖，检测阶段离线运行。已生成容器编译数据库时，可以直接从 `scan` 开始。`prepare` 复用已有 `build-docker-7.2.6/.config`，新构建目录则从仓库保存的目标配置初始化。
+
 ## 构建检测工具
 
 以下命令在仓库内的 `percpu-checker/` 目录执行。
@@ -48,7 +86,7 @@ clang++-23 -std=c++17 tools/percpu-smt/main.cpp -lz3 -o build/percpu-smt
 
 ## 准备检测输入
 
-将目标 Linux 7.2.6 源码树放到仓库根目录的 `linux-7.2.6/`。当前目标配置在 [linux-7.2.6-x86_64.config](percpu-checker/configs/linux-7.2.6-x86_64.config)。使用已有的同源码、同配置 Kbuild 目录时，可直接使用它的生成头文件和编译数据库。干净环境可按以下步骤生成。
+目标 Linux 7.2.6 源码树位于仓库根目录的 `linux-7.2.6/`。当前目标配置在 [linux-7.2.6-x86_64.config](percpu-checker/configs/linux-7.2.6-x86_64.config)。使用已有的同源码、同配置 Kbuild 目录时，可直接使用它的生成头文件和编译数据库。干净环境可按以下步骤生成。
 
 ```sh
 kernel=../linux-7.2.6
@@ -90,4 +128,4 @@ python scripts/analyze.py --manifest results/scan/manifest.jsonl \
 
 首次确认环境可在扫描命令中加 `--limit 5`，在单独目录做小批量检查。分析默认离线运行。汇编输入及其他覆盖边界由运行产物记录。Docker 使用具备上述依赖的镜像，把整个仓库挂载到任意容器目录，在容器内构建扫描器并运行相同命令。
 
-仓库跟踪检测源码、模型配置示例、Schema 和目标内核配置。内核源码、生成的编译数据库、构建产物、检测结果和本地密钥作为本地输入或输出管理。
+仓库跟踪检测源码、模型配置示例、Schema、目标内核配置和 Linux 7.2.6 源码。生成的编译数据库、构建产物、检测结果和本地密钥作为本地输入或输出管理。

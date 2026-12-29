@@ -1,5 +1,7 @@
 /linux-*/
+!/linux-7.2.6/
 /build-*/
+/results/
 *.tar.xz
 *.bc
 *.o
